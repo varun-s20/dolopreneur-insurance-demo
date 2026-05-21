@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — terracotta clay accent on warm canvas (drastic redesign).
+     Variable names preserved for token aliasing across components. */
+  --color-brand-50: #F4E8DF;   /* soft clay tint */
+  --color-brand-500: #C56A4A;  /* terracotta */
+  --color-brand-700: #983E1F;  /* deep terracotta */
+
+  /* Backgrounds — warm, paper-evoking */
+  --color-bg: #FBF8F1;         /* warm canvas (no #fff) */
+  --color-bg-soft: #F4EFE3;    /* soft sand */
+  --color-bg-lilac: #EDE5D2;   /* pale sand (var name kept for aliasing) */
+
+  /* Text & neutrals — warm ink */
+  --color-ink: #1F1812;        /* warm near-black (no #000) */
+  --color-body: #6B5C50;       /* warm body */
+  --color-border: #D9CFBE;     /* warm rule */
+
+  /* Accents — used inside mockups only */
+  --color-amber: #D9A24A;      /* warm sun (was #F5B945) */
+  --color-coral: #B8503A;      /* deeper coral, warm side */
+  --color-mint: #6B8E5A;       /* moss (was mint) */
+
+  /* Type — single-family system, variable axes carry hierarchy. */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+
+  /* Spacing rhythm — three-step section scale, used asymmetrically. */
+  --space-tight: clamp(3rem, 6vw, 5rem);
+  --space-default: clamp(5rem, 9vw, 8rem);
+  --space-loose: clamp(7rem, 13vw, 11rem);
+
+  /* Container widths */
+  --w-default: 1200px;
+  --w-wide: 1320px;
+  --w-prose: 720px;
+
+  /* Shadows — warmed up to match the new ink */
+  --shadow-pill: 0 1px 2px rgba(31, 24, 18, 0.05), 0 10px 28px rgba(31, 24, 18, 0.06);
+  --shadow-card: 0 1px 2px rgba(31, 24, 18, 0.05), 0 14px 40px rgba(31, 24, 18, 0.07);
+  --shadow-float: 0 6px 18px rgba(31, 24, 18, 0.10), 0 22px 60px rgba(31, 24, 18, 0.12);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* Bricolage Grotesque variable axes: optical size + grade + WONK. */
+    font-variation-settings: "opsz" 14, "wght" 400, "wdth" 100;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-brand-500);
+    color: var(--color-bg);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    font-variation-settings: "opsz" 48, "wght" 500, "wdth" 100;
+  }
+  h1 {
+    font-variation-settings: "opsz" 96, "wght" 500, "wdth" 100;
+  }
+}
+
+/* Noise overlay — warmer because it now multiplies onto warm canvas */
+.noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+}
+
+/* Hero column guides — re-tinted to terracotta */
+.column-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to right,
+    transparent calc(8.333% - 1px),
+    rgba(197, 106, 74, 0.06) calc(8.333% - 1px),
+    rgba(197, 106, 74, 0.06) 8.333%,
+    transparent 8.333%
+  );
+  background-size: 100% 100%;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Italic accent word — keeps the same draw animation, now in italic Bricolage */
+.accent-underline {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: var(--color-brand-500);
+  font-variation-settings: "opsz" 96, "wght" 500, "wdth" 100;
+}
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -0.04em;
+  height: 0.12em;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'><path d='M2 8 Q 50 1 100 6 T 198 5' stroke='%23C56A4A' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>")
+    no-repeat center / 100% 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: underline-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards;
+}
+
+@keyframes underline-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Logo sunrise: slow gentle arc rotation when explicitly animated. */
+@keyframes logo-sunrise-rise {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.5px); }
+}
+.logo-sunrise > path {
+  transform-origin: 16px 16px;
+  animation: logo-sunrise-rise 5s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.ring-pulse {
+  animation: ring-pulse 4s ease-in-out infinite;
+}
+
+/* Loader: each letter focuses in via the variable optical-size axis.
+   Showcases the single-family / variable-axis decision the brand is built on. */
+@keyframes loader-letter-focus {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    font-variation-settings: "opsz" 14, "wght" 400, "wdth" 100;
+    letter-spacing: 0.02em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    font-variation-settings: "opsz" 96, "wght" 500, "wdth" 100;
+    letter-spacing: -0.035em;
+  }
+}
+.loader-letter {
+  display: inline-block;
+  animation: loader-letter-focus 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, font-variation-settings, letter-spacing, opacity;
+}
+
+/* Tabular numerals on data points (prices, stats, timers) */
+.num-tab {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
